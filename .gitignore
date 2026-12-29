@@ -1,0 +1,3 @@
+*.pem
+lab-output.env
+.aws/
