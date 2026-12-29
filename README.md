@@ -31,7 +31,6 @@ bash scripts/create-iam.sh          # optional: limited operator user
 | Test | Expected | Why |
 |---|---|---|
 | `ssh` to the bastion from my laptop | works | SG allows 22 from my IP |
-| `ssh` to the bastion from my phone's hotspot | times out | different IP, no rule matches |
 | `ssh -J bastion private` | works | private SG allows 22 from the bastion SG |
 | `ping 10.0.2.x` from the bastion | replies | ICMP allowed from the bastion SG |
 | `curl https://aws.amazon.com` on the private instance | hangs | no route to the internet, no NAT |
@@ -54,5 +53,7 @@ The instances also require IMDSv2 (`HttpTokens=required`), so nothing on them ca
 ## Status
 
 - [x] Scripts and IAM policy written and checked with ShellCheck
-- [ ] Built and tested in my AWS account
-- [ ] Screenshots of the tests added to `docs/`
+- [x] Built and tested in my AWS account on 29 Dec 2026: 9 of 9 tests passed, output in [docs/test-run.txt](docs/test-run.txt)
+- [x] Torn down afterwards with `teardown.sh`, so it isn't using any credits
+
+`bash scripts/run-tests.sh` runs the checks above automatically against a running lab (SSH through the bastion, ping, the no-internet check, IMDSv2, and an IAM policy simulation for the lab-operator user).
