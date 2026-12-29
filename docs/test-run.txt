@@ -1,0 +1,24 @@
+Network lab tests, 2026-12-29 17:42 UTC
+VPC vpc-09ac86ddb94fa70dc | bastion 184.198.174.85 | private 10.0.2.113
+
+PASS  SSH to the bastion from my IP
+      connected to ip-10-0-1-179.ec2.internal
+PASS  SSH to the private instance through the bastion
+      connected to ip-10-0-2-113.ec2.internal
+PASS  Ping the private instance from the bastion
+      2 packets transmitted, 2 received, 0% packet loss, time 1033ms
+      rtt min/avg/max/mdev = 0.200/0.205/0.211/0.005 ms
+PASS  Private instance can NOT reach the internet (no NAT)
+      curl: (28) Connection timed out after 6002 milliseconds
+PASS  Bastion CAN reach the internet (IGW route)
+      HTTP 200
+PASS  Private instance has no public IP
+      PublicIpAddress: None
+PASS  IMDSv2 required on the bastion
+      required
+PASS  lab-operator CAN stop an instance tagged Project=network-lab
+      decision: allowed
+PASS  lab-operator can NOT stop an instance with another tag
+      decision: implicitDeny
+
+9 passed, 0 failed
